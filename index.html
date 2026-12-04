@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pavan Milk Dairy - Fresh Dairy Products Delivered to Your Doorstep in Kadapa, AP">
+    <title>Pavan Milk Dairy | Fresh Dairy Products in Kadapa</title>
+    <style>
+        /* ========================================
+           CSS VARIABLES & RESET
+        ======================================== */
+        :root {
+            --primary: #1B5E20;
+            --primary-light: #2E7D32;
+            --primary-dark: #124515;
+            --secondary: #F57F17;
+            --secondary-light: #FFB300;
+            --accent: #E8F5E9;
+            --accent-dark: #C8E6C9;
+            --text: #212121;
+            --text-light: #757575;
+            --white: #FFFFFF;
+            --border: #E0E0E0;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s ease;
+            --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-main);
+            background: #FAFAFA;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        a { color: var(--primary); text-decoration: none; transition: var(--transition); }
+        a:hover { color: var(--primary-dark); }
+        img { max-width: 100%; height: auto; display: block; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+        ul { list-style: none; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+        /* ========================================
+           HEADER & NAVIGATION
+        ======================================== */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 20px;
+            background: var(--primary);
+            color: var(--white);
+        }
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .logo-wrap img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--secondary);
+        }
+        .shop-info h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .shop-info p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+        .header-contact {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            font-size: 0.85rem;
+        }
+        .header-contact a { color: var(--white); font-weight: 500; }
+        .header-contact a:hover { color: var(--secondary-light); }
+        .whatsapp-link { display: inline-flex; align-items: center; gap: 6px; }
+
+        .banner-img { width: 100%; height: 200px; object-fit: cover; }
+        @media (max-width: 600px) { .banner-img { height: 150px; } }
+
+        nav {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            justify-content: center;
+        }
+        .nav-list a {
+            display: block;
+            padding: 14px 24px;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        .nav-list a:hover,
+        .nav-list a.active {
+            color: var(--primary);
+            background: var(--accent);
+            border-bottom-color: var(--primary);
+        }
+        @media (max-width: 600px) {
+            .nav-list a { padding: 12px 16px; font-size: 0.9rem; }
+        }
+
+        /* ========================================
+           HERO SECTION
+        ======================================== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .hero h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 12px; }
+        .hero p { font-size: 1.2rem; opacity: 0.95; max-width: 600px; margin: 0 auto; }
+        @media (max-width: 600px) {
+            .hero { padding: 40px 16px; }
+            .hero h2 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+        }
+
+        /* ========================================
+           PRODUCTS SECTION
+        ======================================== */
+        .products-section { padding: 50px 20px; flex: 1; }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .tab-btn {
+            padding: 10px 24px;
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 30px;
+            font-weight: 600;
+            color: var(--text);
+            transition: var(--transition);
+        }
+        .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .tab-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); }
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: var(--accent);
+        }
+        .product-content { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+        .product-brand {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .product-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+        .product-sizes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .size-btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 10px 8px;
+            background: var(--accent);
+            border: 2px solid var(--accent-dark);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            transition: var(--transition);
+            text-align: center;
+        }
+        .size-btn:hover { border-color: var(--primary); }
+        .size-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+        .product-footer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            border-radius: var(--radius-sm);
+            padding: 4px 8px;
+        }
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        .qty-btn:hover { background: var(--primary); color: var(--white); }
+        .qty-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .qty-value { font-weight: 600; min-width: 24px; text-align: center; }
+        .add-cart-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .add-cart-btn:hover { background: var(--primary-dark); }
+        .add-cart-btn:disabled { background: var(--text-light); cursor: not-allowed; }
+
+        /* ========================================
+           CART SECTION
+        ======================================== */
+        .cart-section {
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            padding: 30px 20px;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .cart-title { font-size: 1.5rem; color: var(--primary); }
+        .clear-cart { color: #C62828; font-weight: 500; font-size: 0.9rem; }
+        .clear-cart:hover { text-decoration: underline; }
+
+        .cart-items { min-height: 100px; }
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+        .cart-empty svg { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.5; }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 60px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 16px;
+            background: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 12px;
+        }
+        .cart-item-img { width: 60px; height: 60px; object-fit: cover; border-radius: var(--radius-sm); background: var(--white); }
+        .cart-item-info { display: flex; flex-direction: column; gap: 4px; }
+        .cart-item-name { font-weight: 600; }
+        .cart-item-size { font-size: 0.85rem; color: var(--text-light); }
+        .cart-item-price { font-weight: 600; color: var(--primary); }
+        .cart-item-qty { display: flex; align-items: center; gap: 8px; }
+        .cart-item-total { font-weight: 700; color: var(--text); min-width: 80px; text-align: right; }
+        .remove-item { color: #C62828; font-size: 0.8rem; padding: 4px 8px; border-radius: 4px; }
+        .remove-item:hover { background: #FFEBEE; }
+
+        .cart-summary {
+            background: var(--accent);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-top: 24px;
+        }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; }
+        .summary-row.total { font-size: 1.2rem; font-weight: 700; color: var(--primary); border-top: 2px solid var(--accent-dark); padding-top: 16px; margin-top: 8px; }
+
+        /* Order Form */
+        .order-form { margin-top: 30px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text); }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+        .payment-toggle {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .payment-option {
+            flex: 1;
+            min-width: 140px;
+            padding: 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .payment-option:hover { border-color: var(--primary); }
+        .payment-option.active { border-color: var(--primary); background: var(--accent); color: var(--primary); }
+        .upi-details { margin-top: 16px; padding: 16px; background: var(--accent); border-radius: var(--radius-sm); display: none; }
+        .upi-details.visible { display: block; animation: fadeIn 0.3s ease; }
+        .upi-id { font-family: monospace; font-size: 1.1rem; font-weight: 600; color: var(--primary); word-break: break-all; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--secondary);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+        .place-order-btn:hover { background: #E65100; transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+        .place-order-btn:disabled { background: var(--text-light); cursor: not-allowed; transform: none; }
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 40px 20px 20px;
+            margin-top: auto;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+        }
+        .footer-col h3 { font-size: 1.1rem; margin-bottom: 16px; color: var(--secondary-light); }
+        .footer-col p { margin-bottom: 8px; opacity: 0.9; font-size: 0.95rem; }
+        .footer-col a { color: var(--white); opacity: 0.9; }
+        .footer-col a:hover { opacity: 1; color: var(--secondary-light); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* ========================================
+           FLOATING WHATSAPP BUTTON
+        ======================================== */
+        .float-whatsapp {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+        .float-whatsapp:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37, 211, 102, 0.5); }
+        .float-whatsapp svg { width: 32px; height: 32px; }
+        @keyframes pulse {
+            0% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.6); }
+            100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+        }
+        @media (max-width: 480px) { .float-whatsapp { bottom: 16px; right: 16px; width: 56px; height: 56px; } }
+
+        /* ========================================
+           SCROLL TO TOP (for long pages)
+        ======================================== */
+        .scroll-top {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            transition: var(--transition);
+        }
+        .scroll-top.visible { display: flex; }
+        .scroll-top:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+        ======================================== */
+        @media (max-width: 768px) {
+            .header-top { flex-direction: column; text-align: center; }
+            .header-contact { align-items: center; }
+            .cart-item { grid-template-columns: 50px 1fr; grid-template-rows: auto auto; }
+            .cart-item-total { grid-column: 2; text-align: left; }
+            .remove-item { grid-column: 2; justify-self: start; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         HEADER
+    ======================================== -->
+    <header>
+        <div class="header-top container">
+            <div class="logo-wrap">
+                <!-- LOGO IMAGE - Replace logo.png with your actual logo file -->
+                <img src="logo.png" alt="Pavan Milk Dairy Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div style="display:none; width:60px; height:60px; border-radius:50%; background:var(--primary); align-items:center; justify-content:center; color:var(--secondary); font-weight:bold; font-size:1.5rem;">PM</div>
+                <div class="shop-info">
+                    <h1>Pavan Milk Dairy</h1>
+                    <p>Fresh Dairy Products Delivered to Your Doorstep</p>
+                </div>
+            </div>
+            <div class="header-contact">
+                <address style="font-style:normal;">Raja Reddy Street, Kadapa, AP - 516001</address>
+                <a href="https://wa.me/918522802935" target="_blank" rel="noopener" class="whatsapp-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    <span>8522802935</span>
+                </a>
+            </div>
+        </div>
+        <!-- BANNER IMAGE - Replace banner.png with your actual banner image -->
+        <img src="banner.png" alt="Pavan Milk Dairy - Fresh Dairy Products" class="banner-img" onerror="this.style.display='none';">
+
+        <nav>
+            <ul class="nav-list container" role="navigation" aria-label="Main navigation">
+                <li><a href="#home" class="active" data-section="home">Home</a></li>
+                <li><a href="#products" data-section="products">Products</a></li>
+                <li><a href="#order" data-section="order">Order</a></li>
+                <li><a href="#contact" data-section="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ========================================
+         MAIN CONTENT
+    ======================================== -->
+    <main>
+        <!-- HERO SECTION -->
+        <section id="home" class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <h2 id="hero-title">Welcome to Pavan Milk Dairy</h2>
+                <p>Your trusted source for fresh, quality dairy products in Kadapa. From farm-fresh milk to homemade ghee, we deliver purity to your doorstep.</p>
+            </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section id="products" class="products-section" aria-labelledby="products-title">
+            <div class="container">
+                <h2 id="products-title" class="section-title">Our Products</h2>
+                <p class="section-subtitle">Fresh, quality dairy products sourced from trusted brands and local farms</p>
+
+                <!-- Category Tabs -->
+                <div class="category-tabs" role="tablist" aria-label="Product categories">
+                    <button class="tab-btn active" role="tab" aria-selected="true" data-category="all">All Products</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-category="brand-milk">Brand Milk</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-category="local-milk">Local Milk</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-category="curd">Curd</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-category="ghee-butter">Ghee &amp; Butter</button>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="product-grid" id="productGrid" role="list"></div>
+            </div>
+        </section>
+
+        <!-- CART & ORDER SECTION -->
+        <section id="order" class="cart-section" aria-labelledby="cart-title">
+            <div class="container">
+                <div class="cart-header">
+                    <h2 id="cart-title" class="cart-title">Your Cart</h2>
+                    <button class="clear-cart" id="clearCart" aria-label="Clear all items from cart">Clear Cart</button>
+                </div>
+
+                <div class="cart-items" id="cartItems" role="list" aria-label="Cart items"></div>
+
+                <div class="cart-summary" id="cartSummary" style="display:none;">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+                </div>
+
+                <!-- Order Form -->
+                <form class="order-form" id="orderForm" style="display:none;">
+                    <h3 style="color:var(--primary); margin-bottom:20px; font-size:1.3rem;">Place Your Order</h3>
+
+                    <div class="form-group">
+                        <label for="deliveryTime">Delivery Time <span style="color:#C62828;">*</span></label>
+                        <select id="deliveryTime" name="deliveryTime" required>
+                            <option value="">Select delivery time</option>
+                            <option value="Tomorrow Morning">Tomorrow Morning</option>
+                            <option value="Tomorrow Evening">Tomorrow Evening</option>
+                            <option value="Day After Tomorrow">Day After Tomorrow</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerName">Your Name <span style="color:#C62828;">*</span></label>
+                            <input type="text" id="customerName" name="customerName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Phone Number <span style="color:#C62828;">*</span></label>
+                            <input type="tel" id="customerPhone" name="customerPhone" placeholder="Enter phone number" required pattern="[6-9]\d{9}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerAddress">Delivery Address <span style="color:#C62828;">*</span></label>
+                        <textarea id="customerAddress" name="customerAddress" rows="3" placeholder="Enter full delivery address" required style="width:100%; padding:14px 16px; border:2px solid var(--border); border-radius:var(--radius-sm); font-family:inherit; font-size:1rem; resize:vertical;"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Method <span style="color:#C62828;">*</span></label>
+                        <div class="payment-toggle" role="radiogroup" aria-label="Payment method">
+                            <div class="payment-option active" data-payment="cod" role="radio" aria-checked="true" tabindex="0">Cash on Delivery</div>
+                            <div class="payment-option" data-payment="upi" role="radio" aria-checked="false" tabindex="0">UPI Payment</div>
+                        </div>
+                        <div class="upi-details" id="upiDetails">
+                            <p style="margin-bottom:8px; font-weight:500;">UPI ID:</p>
+                            <p class="upi-id">pavanmilkdairy@upi</p>
+                            <p style="font-size:0.85rem; color:var(--text-light); margin-top:8px;">Scan QR or enter UPI ID in your payment app</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="place-order-btn" id="placeOrderBtn" disabled>Place Order via WhatsApp</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+    <footer id="contact" role="contentinfo">
+        <div class="footer-grid container">
+            <div class="footer-col">
+                <h3>Pavan Milk Dairy</h3>
+                <p>Fresh Dairy Products Delivered to Your Doorstep</p>
+                <p>Raja Reddy Street, Kadapa, AP - 516001</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p><a href="https://wa.me/918522802935" target="_blank" rel="noopener">WhatsApp: 8522802935</a></p>
+                <p><a href="tel:+918522802935">Call: 8522802935</a></p>
+                <p>UPI: pavanmilkdairy@upi</p>
+            </div>
+            <div class="footer-col">
+                <h3>Timings</h3>
+                <p>Monday - Saturday: 6:00 AM - 9:00 PM</p>
+                <p>Sunday: 7:00 AM - 8:00 PM</p>
+                <p>Delivery: 7:00 AM - 8:00 PM</p>
+            </div>
+            <div class="footer-col">
+                <h3>Products</h3>
+                <p>Brand Milk (Dodla, Gayatri, Heritage)</p>
+                <p>Local Cow &amp; Buffalo Milk</p>
+                <p>Fresh Curd &amp; Homemade Curd</p>
+                <p>Pure Ghee &amp; Homemade Butter</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2025 Pavan Milk Dairy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         FLOATING WHATSAPP BUTTON
+    ======================================== -->
+    <a href="https://wa.me/918522802935" target="_blank" rel="noopener" class="float-whatsapp" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+
+    <!-- ========================================
+         SCROLL TO TOP
+    ======================================== -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top" title="Back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <!-- ========================================
+         JAVASCRIPT - PRODUCT DATA & LOGIC
+    ======================================== -->
+    <script>
+        // ========================================
+        // PRODUCT DATA - EDIT PRICES HERE
+        // ========================================
+        // Format: { id, category, brand, name, sizes: [{ size, price, image }] }
+        // Image path: images/filename.jpg (place product images in /images folder)
+        // Add new products by copying an object and modifying values
+        const PRODUCTS = [
+            // ----- BRAND MILK -----
+            { id: 'dodla-fc-1l', category: 'brand-milk', brand: 'Dodla', name: 'Full Cream Milk', sizes: [
+                { size: '1L', price: 66, image: 'images/dodla-full-cream-1l.jpg' },
+                { size: '500ml', price: 34, image: 'images/dodla-full-cream-500ml.jpg' }
+            ]},
+            { id: 'dodla-toned-1l', category: 'brand-milk', brand: 'Dodla', name: 'Toned Milk', sizes: [
+                { size: '1L', price: 56, image: 'images/dodla-toned-1l.jpg' },
+                { size: '500ml', price: 29, image: 'images/dodla-toned-500ml.jpg' }
+            ]},
+            { id: 'gayatri-fc-1l', category: 'brand-milk', brand: 'Gayatri', name: 'Full Cream Milk', sizes: [
+                { size: '1L', price: 66, image: 'images/gayatri-full-cream-1l.jpg' },
+                { size: '500ml', price: 34, image: 'images/gayatri-full-cream-500ml.jpg' }
+            ]},
+            { id: 'gayatri-toned-1l', category: 'brand-milk', brand: 'Gayatri', name: 'Toned Milk', sizes: [
+                { size: '1L', price: 56, image: 'images/gayatri-toned-1l.jpg' },
+                { size: '500ml', price: 29, image: 'images/gayatri-toned-500ml.jpg' }
+            ]},
+            { id: 'heritage-fc-1l', category: 'brand-milk', brand: 'Heritage', name: 'Milk', sizes: [
+                { size: '1L', price: 64, image: 'images/heritage-milk-1l.jpg' },
+                { size: '500ml', price: 33, image: 'images/heritage-milk-500ml.jpg' }
+            ]},
+
+            // ----- LOCAL MILK -----
+            { id: 'cow-milk-1l', category: 'local-milk', brand: 'Local Farm', name: 'Cow Milk', sizes: [
+                { size: '1L', price: 55, image: 'images/cow-milk-1l.jpg' },
+                { size: '500ml', price: 29, image: 'images/cow-milk-500ml.jpg' }
+            ]},
+            { id: 'buffalo-milk-1l', category: 'local-milk', brand: 'Local Farm', name: 'Buffalo Milk', sizes: [
+                { size: '1L', price: 65, image: 'images/buffalo-milk-1l.jpg' },
+                { size: '500ml', price: 34, image: 'images/buffalo-milk-500ml.jpg' }
+            ]},
+
+            // ----- CURD -----
+            { id: 'branded-curd-500g', category: 'curd', brand: 'Branded', name: 'Curd', sizes: [
+                { size: '500g', price: 35, image: 'images/branded-curd-500g.jpg' },
+                { size: '1kg', price: 65, image: 'images/branded-curd-1kg.jpg' }
+            ]},
+            { id: 'homemade-curd-500g', category: 'curd', brand: 'Local Homemade', name: 'Curd', sizes: [
+                { size: '500g', price: 30, image: 'images/homemade-curd-500g.jpg' },
+                { size: '1kg', price: 55, image: 'images/homemade-curd-1kg.jpg' }
+            ]},
+
+            // ----- GHEE & BUTTER -----
+            { id: 'pure-ghee-500g', category: 'ghee-butter', brand: 'Pavan Dairy', name: 'Pure Ghee', sizes: [
+                { size: '500g', price: 350, image: 'images/pure-ghee-500g.jpg' },
+                { size: '1L', price: 680, image: 'images/pure-ghee-1l.jpg' }
+            ]},
+            { id: 'homemade-butter-500g', category: 'ghee-butter', brand: 'Pavan Dairy', name: 'Homemade Butter', sizes: [
+                { size: '500g', price: 280, image: 'images/homemade-butter-500g.jpg' },
+                { size: '1kg', price: 540, image: 'images/homemade-butter-1kg.jpg' }
+            ]}
+        ];
+
+        // ========================================
+        // STATE MANAGEMENT
+        // ========================================
+        const state = {
+            cart: [],
+            activeCategory: 'all',
+            selectedPayment: 'cod'
+        };
+
+        // ========================================
+        // DOM ELEMENTS
+        // ========================================
+        const productGrid = document.getElementById('productGrid');
+        const cartItems = document.getElementById('cartItems');
+        const cartSummary = document.getElementById('cartSummary');
+        const orderForm = document.getElementById('orderForm');
+        const subtotalEl = document.getElementById('subtotal');
+        const totalEl = document.getElementById('total');
+        const clearCartBtn = document.getElementById('clearCart');
+        const placeOrderBtn = document.getElementById('placeOrderBtn');
+        const orderFormEl = document.getElementById('orderForm');
+        const deliveryTime = document.getElementById('deliveryTime');
+        const customerName = document.getElementById('customerName');
+        const customerPhone = document.getElementById('customerPhone');
+        const customerAddress = document.getElementById('customerAddress');
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const upiDetails = document.getElementById('upiDetails');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const navLinks = document.querySelectorAll('.nav-list a');
+        const scrollTopBtn = document.getElementById('scrollTop');
+        const floatWhatsApp = document.querySelector('.float-whatsapp');
+
+        // ========================================
+        // UTILITY FUNCTIONS
+        // ========================================
+        const formatPrice = (price) => `₹${price.toFixed(2)}`;
+        const generateId = () => Date.now().toString(36) + Math.random().toString(36).substr(2);
+
+        // ========================================
+        // RENDER PRODUCTS
+        // ========================================
+        function renderProducts() {
+            const filtered = state.activeCategory === 'all'
+                ? PRODUCTS
+                : PRODUCTS.filter(p => p.category === state.activeCategory);
+
+            productGrid.innerHTML = filtered.map(product => {
+                const defaultSize = product.sizes[0];
+                return `
+                    <article class="product-card" role="listitem" data-product-id="${product.id}">
+                        <img src="${defaultSize.image}" alt="${product.brand} ${product.name} ${defaultSize.size}" class="product-image"
+                             onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSIjRThGNUU5Ii8+PHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6bTAgMThjLTQuNDEgMC04LTMuNTktOC04czMuNTktOCA4LTggOCAzLjU5IDggOC0zLjU5IDgtOCA4em0tMS0xM2gydjZoLTJ2LTZ6bTAgOGgydjJoLTJ2LTJ6IiBmaWxsPSIjQThFNmM5Ii8+PC9zdmc+'">
+                        <div class="product-content">
+                            <span class="product-brand">${product.brand}</span>
+                            <h3 class="product-name">${product.name}</h3>
+                            <div class="product-sizes" role="group" aria-label="Select size">
+                                ${product.sizes.map((s, i) => `
+                                    <button class="size-btn ${i === 0 ? 'active' : ''}"
+                                            data-price="${s.price}"
+                                            data-size="${s.size}"
+                                            data-image="${s.image}"
+                                            aria-pressed="${i === 0}">
+                                        ${s.size} - ${formatPrice(s.price)}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div class="product-footer">
+                                <div class="qty-control">
+                                    <button class="qty-btn minus" aria-label="Decrease quantity" disabled>-</button>
+                                    <span class="qty-value">0</span>
+                                    <button class="qty-btn plus" aria-label="Increase quantity">+</button>
+                                </div>
+                                <button class="add-cart-btn" disabled aria-label="Add to cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            attachProductListeners();
+        }
+
+        // ========================================
+        // PRODUCT CARD INTERACTIONS
+        // ========================================
+        function attachProductListeners() {
+            document.querySelectorAll('.product-card').forEach(card => {
+                const productId = card.dataset.productId;
+                const product = PRODUCTS.find(p => p.id === productId);
+                if (!product) return;
+
+                const sizeBtns = card.querySelectorAll('.size-btn');
+                const minusBtn = card.querySelector('.minus');
+                const plusBtn = card.querySelector('.plus');
+                const qtyValue = card.querySelector('.qty-value');
+                const addCartBtn = card.querySelector('.add-cart-btn');
+                const productImage = card.querySelector('.product-image');
+                let selectedSize = product.sizes[0];
+
+                // Size selection
+                sizeBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        sizeBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+                        btn.classList.add('active');
+                        btn.setAttribute('aria-pressed', 'true');
+                        selectedSize = product.sizes.find(s => s.size === btn.dataset.size);
+                        productImage.src = selectedSize.image;
+                        productImage.alt = `${product.brand} ${product.name} ${selectedSize.size}`;
+                        updateAddButtonState();
+                    });
+                });
+
+                // Quantity controls
+                let qty = 0;
+                const updateQty = (delta) => {
+                    qty = Math.max(0, qty + delta);
+                    qtyValue.textContent = qty;
+                    minusBtn.disabled = qty === 0;
+                    updateAddButtonState();
+                };
+
+                minusBtn.addEventListener('click', () => updateQty(-1));
+                plusBtn.addEventListener('click', () => updateQty(1));
+
+                function updateAddButtonState() {
+                    addCartBtn.disabled = qty === 0;
+                }
+
+                // Add to cart
+                addCartBtn.addEventListener('click', () => {
+                    addToCart(productId, selectedSize, qty);
+                    qty = 0;
+                    qtyValue.textContent = '0';
+                    minusBtn.disabled = true;
+                    addCartBtn.disabled = true;
+                    sizeBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+                    sizeBtns[0].classList.add('active');
+                    sizeBtns[0].setAttribute('aria-pressed', 'true');
+                    selectedSize = product.sizes[0];
+                    productImage.src = selectedSize.image;
+                    showToast(`${product.name} (${selectedSize.size}) x${qty} added to cart!`);
+                });
+            });
+        }
+
+        // ========================================
+        // CART MANAGEMENT
+        // ========================================
+        function addToCart(productId, size, quantity) {
+            const existingIndex = state.cart.findIndex(item => item.productId === productId && item.size.size === size.size);
+            if (existingIndex >= 0) {
+                state.cart[existingIndex].quantity += quantity;
+            } else {
+                state.cart.push({ id: generateId(), productId, size, quantity });
+            }
+            renderCart();
+        }
+
+        function updateCartQuantity(cartItemId, delta) {
+            const item = state.cart.find(i => i.id === cartItemId);
+            if (item) {
+                item.quantity = Math.max(0, item.quantity + delta);
+                if (item.quantity === 0) {
+                    state.cart = state.cart.filter(i => i.id !== cartItemId);
+                }
+                renderCart();
+            }
+        }
+
+        function removeFromCart(cartItemId) {
+            state.cart = state.cart.filter(i => i.id !== cartItemId);
+            renderCart();
+        }
+
+        function clearCart() {
+            state.cart = [];
+            renderCart();
+        }
+
+        function getCartTotal() {
+            return state.cart.reduce((sum, item) => sum + (item.size.price * item.quantity), 0);
+        }
+
+        function renderCart() {
+            if (state.cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        <p>Your cart is empty</p>
+                        <p style="font-size:0.9rem; margin-top:8px;">Add products from the <a href="#products" style="text-decoration:underline;">Products</a> section</p>
+                    </div>
+                `;
+                cartSummary.style.display = 'none';
+                orderForm.style.display = 'none';
+                placeOrderBtn.disabled = true;
+                return;
+            }
+
+            cartItems.innerHTML = state.cart.map(item => {
+                const product = PRODUCTS.find(p => p.id === item.productId);
+                if (!product) return '';
+                const itemTotal = item.size.price * item.quantity;
+                return `
+                    <div class="cart-item" role="listitem" data-cart-id="${item.id}">
+                        <img src="${item.size.image}" alt="${product.brand} ${product.name} ${item.size.size}" class="cart-item-img"
+                             onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIGZpbGw9IiNFOEY1RTkiLz48cGF0aCBkPSJNMTIgMkM2LjQ4IDIgMiA2LjQ4IDIgMTJzNC40OCAxMCAxMCAxMCAxMC00LjQ4IDEwLTEwUzE3LjUyIDIgMTIgMnoiIGZpbGw9IiNDOEU2QzkiLz48L3N2Zz4='">
+                        <div class="cart-item-info">
+                            <span class="cart-item-name">${product.brand} ${product.name}</span>
+                            <span class="cart-item-size">${item.size.size} • ${formatPrice(item.size.price)} each</span>
+                        </div>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn minus" aria-label="Decrease quantity" ${item.quantity <= 1 ? 'disabled' : ''}>-</button>
+                            <span class="qty-value">${item.quantity}</span>
+                            <button class="qty-btn plus" aria-label="Increase quantity">+</button>
+                        </div>
+                        <div class="cart-item-total">${formatPrice(itemTotal)}</div>
+                        <button class="remove-item" aria-label="Remove item">Remove</button>
+                    </div>
+                `;
+            }).join('');
+
+            // Cart item listeners
+            cartItems.querySelectorAll('.cart-item').forEach(itemEl => {
+                const cartId = itemEl.dataset.cartId;
+                itemEl.querySelector('.minus').addEventListener('click', () => updateCartQuantity(cartId, -1));
+                itemEl.querySelector('.plus').addEventListener('click', () => updateCartQuantity(cartId, 1));
+                itemEl.querySelector('.remove-item').addEventListener('click', () => removeFromCart(cartId));
+            });
+
+            const total = getCartTotal();
+            subtotalEl.textContent = formatPrice(total);
+            totalEl.textContent = formatPrice(total);
+            cartSummary.style.display = 'block';
+            orderForm.style.display = 'block';
+            placeOrderBtn.disabled = false;
+        }
+
+        // ========================================
+        // CATEGORY TABS
+        // ========================================
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                state.activeCategory = btn.dataset.category;
+                renderProducts();
+                // Smooth scroll to product grid
+                productGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ========================================
+        // NAVIGATION
+        // ========================================
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').slice(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Update URL hash without scroll
+                    history.pushState(null, '', `#${targetId}`);
+                }
+            });
+        });
+
+        // ========================================
+        // PAYMENT TOGGLE
+        // ========================================
+        paymentOptions.forEach(opt => {
+            opt.addEventListener('click', () => {
+                paymentOptions.forEach(o => { o.classList.remove('active'); o.setAttribute('aria-checked', 'false'); });
+                opt.classList.add('active');
+                opt.setAttribute('aria-checked', 'true');
+                state.selectedPayment = opt.dataset.payment;
+                upiDetails.classList.toggle('visible', state.selectedPayment === 'upi');
+            });
+            // Keyboard support
+            opt.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    opt.click();
+                }
+            });
+        });
+
+        // ========================================
+        // FORM VALIDATION & ORDER SUBMISSION
+        // ========================================
+        const formInputs = [deliveryTime, customerName, customerPhone, customerAddress];
+        formInputs.forEach(input => {
+            input.addEventListener('input', validateForm);
+            input.addEventListener('change', validateForm);
+        });
+
+        function validateForm() {
+            const isValid = formInputs.every(input => input.value.trim() !== '');
+            placeOrderBtn.disabled = !isValid || state.cart.length === 0;
+        }
+
+        orderFormEl.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (placeOrderBtn.disabled) return;
+            sendWhatsAppOrder();
+        });
+
+        function sendWhatsAppOrder() {
+            const itemsText = state.cart.map(item => {
+                const product = PRODUCTS.find(p => p.id === item.productId);
+                return `• ${product.brand} ${product.name} (${item.size.size}) x${item.quantity} = ${formatPrice(item.size.price * item.quantity)}`;
+            }).join('\n');
+
+            const total = getCartTotal();
+            const paymentText = state.selectedPayment === 'cod' ? 'Cash on Delivery' : 'UPI (pavanmilkdairy@upi)';
+            const deliveryText = deliveryTime.value;
+
+            const message = `*New Order - Pavan Milk Dairy*\n\n` +
+                `*Customer Details:*\n` +
+                `Name: ${customerName.value.trim()}\n` +
+                `Phone: ${customerPhone.value.trim()}\n` +
+                `Address: ${customerAddress.value.trim()}\n\n` +
+                `*Order Items:*\n${itemsText}\n\n` +
+                `*Total: ${formatPrice(total)}*\n` +
+                `*Payment: ${paymentText}*\n` +
+                `*Delivery: ${deliveryText}*\n\n` +
+                `*Shop:* Pavan Milk Dairy\n` +
+                `*Address:* Raja Reddy Street, Kadapa, AP - 516001\n` +
+                `*WhatsApp:* 8522802935`;
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/918522802935?text=${encodedMessage}`, '_blank', 'noopener');
+        }
+
+        // ========================================
+        // CLEAR CART
+        // ========================================
+        clearCartBtn.addEventListener('click', () => {
+            if (state.cart.length > 0 && confirm('Clear all items from cart?')) {
+                clearCart();
+            }
+        });
+
+        // ========================================
+        // SCROLL TO TOP
+        // ========================================
+        window.addEventListener('scroll', () => {
+            scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ========================================
+        // TOAST NOTIFICATIONS
+        // ========================================
+        function showToast(message) {
+            // Remove existing toast
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 90px;
+                left: 50%;
+                transform: translateX(-50%) translateY(100px);
+                background: var(--primary);
+                color: var(--white);
+                padding: 14px 24px;
+                border-radius: var(--radius);
+                box-shadow: var(--shadow-hover);
+                z-index: 1100;
+                opacity: 0;
+                transition: all 0.3s ease;
+                font-weight: 500;
+            `;
+            document.body.appendChild(toast);
+
+            // Animate in
+            requestAnimationFrame(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateX(-50%) translateY(0)';
+            });
+
+            // Animate out
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(100px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ========================================
+        // INITIALIZATION
+        // ========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderCart();
+
+            // Handle hash navigation on load
+            if (window.location.hash) {
+                const targetId = window.location.hash.slice(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    setTimeout(() => targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+                    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${targetId}`));
+                }
+            }
+        });
+
+        // ========================================
+        // SERVICE WORKER REGISTRATION (Optional - for offline support)
+        // ========================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {
+                    // SW registration failed - silent fail
+                });
+            });
+        }
+    </script>
+</body>
+</html>
