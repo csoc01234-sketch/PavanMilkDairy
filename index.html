@@ -595,16 +595,19 @@
                 <form class="order-form" id="orderForm" style="display:none;">
                     <h3 style="color:var(--primary); margin-bottom:20px; font-size:1.3rem;">Place Your Order</h3>
 
-                    <div class="form-group">
-                        <label for="deliveryTime">Delivery Time <span style="color:#C62828;">*</span></label>
-                        <select id="deliveryTime" name="deliveryTime" required>
-                            <option value="">Select delivery time</option>
-                            <option value="Today Morning">Today Morning</option>
-                            <option value="Today Evening">Today Evening</option>
-                            <option value="Tomorrow Morning">Tomorrow Morning</option>
-                            <option value="Tomorrow Evening">Tomorrow Evening</option>
-                            <option value="Day After Tomorrow">Day After Tomorrow</option>
-                        </select>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="deliveryDate">Delivery Date <span style="color:#C62828;">*</span></label>
+                            <input type="date" id="deliveryDate" name="deliveryDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="deliverySlot">Delivery Slot <span style="color:#C62828;">*</span></label>
+                            <select id="deliverySlot" name="deliverySlot" required>
+                                <option value="">Select slot</option>
+                                <option value="Morning (6:00 AM - 9:00 AM)">Morning (6:00 AM - 9:00 AM)</option>
+                                <option value="Evening (5:00 PM - 8:00 PM)">Evening (5:00 PM - 8:00 PM)</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div class="form-row">
@@ -772,7 +775,8 @@
         const clearCartBtn = document.getElementById('clearCart');
         const placeOrderBtn = document.getElementById('placeOrderBtn');
         const orderFormEl = document.getElementById('orderForm');
-        const deliveryTime = document.getElementById('deliveryTime');
+        const deliveryDate = document.getElementById('deliveryDate');
+        const deliverySlot = document.getElementById('deliverySlot');
         const customerName = document.getElementById('customerName');
         const customerPhone = document.getElementById('customerPhone');
         const customerAddress = document.getElementById('customerAddress');
@@ -1044,7 +1048,7 @@
         // ========================================
         // FORM VALIDATION & ORDER SUBMISSION
         // ========================================
-        const formInputs = [deliveryTime, customerName, customerPhone, customerAddress];
+        const formInputs = [deliveryDate, deliverySlot, customerName, customerPhone, customerAddress];
         formInputs.forEach(input => {
             input.addEventListener('input', validateForm);
             input.addEventListener('change', validateForm);
@@ -1069,7 +1073,8 @@
 
             const total = getCartTotal();
             const paymentText = state.selectedPayment === 'cod' ? 'Cash on Delivery' : 'UPI (pavanmilkdairy@upi)';
-            const deliveryText = deliveryTime.value;
+            const formattedDate = new Date(deliveryDate.value).toLocaleDateString('en-IN', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+            const deliveryText = `${formattedDate} - ${deliverySlot.value}`;
 
             const message = `*New Order - Pavan Milk Dairy*\n\n` +
                 `*Customer Details:*\n` +
@@ -1090,7 +1095,7 @@
             // Reset form and cart
             clearCart();
             orderFormEl.reset();
-            deliveryTime.value = ''; // Ensure dropdown resets
+            setupDateLimits();
             showToast('Order sent successfully!');
         }
 
@@ -1156,9 +1161,18 @@
         }
 
         // ========================================
+        // DATE LIMITS
+        // ========================================
+        function setupDateLimits() {
+            const today = new Date().toISOString().split('T')[0];
+            deliveryDate.setAttribute('min', today);
+        }
+
+        // ========================================
         // INITIALIZATION
         // ========================================
         document.addEventListener('DOMContentLoaded', () => {
+            setupDateLimits();
             renderProducts();
             renderCart();
 
