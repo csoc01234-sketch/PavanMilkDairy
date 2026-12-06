@@ -1086,6 +1086,12 @@
 
             const encodedMessage = encodeURIComponent(message);
             window.open(`https://wa.me/918522802935?text=${encodedMessage}`, '_blank', 'noopener');
+
+            // Reset form and cart
+            clearCart();
+            orderFormEl.reset();
+            deliveryTime.value = ''; // Ensure dropdown resets
+            showToast('Order sent successfully!');
         }
 
         // ========================================
